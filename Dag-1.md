@@ -36,6 +36,26 @@ Förutsatt att den datan finns lagrad och vår modell känner till den, så kan 
 
 ![CC - MVC model](http://1.bp.blogspot.com/-GMvBz2taYH8/UL4v-8e51HI/AAAAAAAAAFk/RnpdpsNOhjY/s1600/mvc_role_diagram.png)
 
+
+## Att jobba i ett ramverk (Laravel)
+Vi kommer att titta på hur vi arbetar med ramverket Laravel. Det släpptes i version 1 1 Juni 2011, och version 5, som är den vi kommer att jobba med, släpptes 4 Februari 2015. 
+
+**Varför ska man jobba i ett ramverk?**
+
+Det är inte nödvändigt. Absolut inte. Ska man göra en väldigt enkel liten sak så finns det inget som hindrar en från att hoppa över ramverket. Det är nog snarare så att ett ramverk skulle lägga på en onödigt stor kodbas på ditt lilla projekt.
+
+Men, så fort som projektet börjar växa lite så får man väldigt mycket gratis om man använder sig av färdiga komponenter och standarder. De flesta stora ramverk idag bygger på industristandarder, så följer du deras kodstil och rekommendationer så kan du vara säker på att din app också följer dessa.
+
+Det som du egentligen får är färdigpaketerad 3:e-parts kod, som kan göra saker åt dig. Du slipper uppfinna användarhantering, formulärgenerering, hjulet igen. Något som kan vara en nackdel här är att man får förlita sig på att den som skrivit ramverket och paketen har gjort ett bra jobb. Men skulle man hitta defekter i det så går det bra att rätta dessa och ge tillbaka till skaparen och alla användare av paketet.
+
+Modulerna är dessutom ofta skrivna så att de inte är knutna till just ditt ramverk, utan lär du dig att använda dem så kan du återanvända de paketen i nästa projekt, oavsett om du använder ett ramverk eller ej.
+
+> Det ger dig tid till att fokusera på vad din app ska göra, inte hur den ska göra det.
+
+Det gör det även enklare för andra utvecklare att ta sig an ditt projekt. Antingen om du slutar jobba på det, eller om fler läggs till i ditt team. För strukturen ser ut på ett förutsägbart sätt, så en ny deltagare kan veta på ren instinkt och rutin var det är säkert att anta att en viss kod-del finns.
+
+Du kan även läsa igenom koden i paketen och lära dig av hur de har löst ett visst problem.
+
 **Ordlista**
 
 * MVC - Model View Controller
