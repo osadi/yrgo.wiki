@@ -7,7 +7,7 @@ Composer, VirtualBox, Vagrant, Homestead.
 
 Vi tittade även på Routing och Views i Laravel.
 
-Läs mer om Dag 1 här.
+[[Läs mer om Dag 1 här.|Dag 1]]
 
 ## Dag 2
 
