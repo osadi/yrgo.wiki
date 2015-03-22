@@ -85,4 +85,50 @@ show.blade.php
 ```html
 @extends('master')
 
+@section('body')
+    {{ $movie->title }}
+    {{ $movie->summary }}
+@stop
+```
+
+**Steg 6 - Skapa vår modell och vår migration**
+
+```bash
+php artisan make:model Movies
+```
+
+Lägg till fälten vi vill ha i vår migration
+```php
+public function up()
+{
+    Schema::create('movies', function(Blueprint $table)
+    {
+        $table->increments('id');
+        $table->string('title', 30);
+        $table->string('slug', 20);
+        $table->text('summary');
+        $table->timestamps();
+    });
+}
+
+public function down()
+{
+    Schema::drop('cars');
+}
+```
+
+Lägg till fälten som fillable i vår modell:
+```php
+protected $fillable = [
+    'title',
+    'slug',
+    'summary',
+];
+```
+
+** Steg 7 - Lägg till data med hjälp av tinker **
+```bash
+php artisan tinker
+Psy Shell v0.4.1 (PHP 5.6.6-1+deb.sury.org~utopic+1 — cli) by Justin Hileman
+>>> App\Movies::create(['title' => 'Pulp Fiction', 'slug' => 'pulp-fiction', 'summary' => 'Jules Winnfield and Vincent Vega are two hitmen who are out to retrieve a suitcase stolen from their employer, mob boss Marsellus Wallace.']);
 ```
