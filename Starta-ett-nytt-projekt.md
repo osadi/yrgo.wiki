@@ -50,4 +50,15 @@ composer create-project laravel/laravel nytt-projekt
 
 Om vi nu tittar i den mappen som vi har våra projekt i, (default är ~/homestead) så ska vi ha fått en ny mapp som heter **nytt-projekt** och som innehåller en helt färsk installation av Laravel.
 
-För att verifiera att det fungerar så ska vi kunna surfa till http://nytt-projekt.app och få upp Laravels välkomst skärm.
+För att verifiera att det fungerar så ska vi kunna surfa till http://nytt-projekt.app och få upp Laravels välkomstskärm.
+
+**Konfigurera Laravel**
+
+Laravel använder sig att ett format som heter _.env_ och det är ett sätt för applikationen att ha känslig information samlad på ett ställe, som inte är versionshanterat.
+Filen ligger direkt i roten för ditt projekt.
+
+Om det inte finns en fil som heter _.env_ så finns det en som heter _.env.example_ och den filen är utvecklaren ansvarig för att underhålla. Där bör alla nycklar stå med som används av applikationen, men värdet bör vara dummy-data.
+
+Kopiera isåfall _.env.example_ till _.env_ och fyll i rätt värden för din miljö.
+
+Ex: _DB_DATABASE_, som vi sätter till samma namn som vi använde oss av under `databases` i _homestead.yaml_
