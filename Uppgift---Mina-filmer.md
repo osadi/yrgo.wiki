@@ -139,7 +139,7 @@ Psy Shell v0.4.1 (PHP 5.6.6-1+deb.sury.org~utopic+1 — cli) by Justin Hileman
 
 **Steg 8 - Redigera vår kontroller för att hämta datan**
 ```php
-use App\Car;
+use App\Movie;
 class MoviesController extends Controller {
     public function index()
     {
