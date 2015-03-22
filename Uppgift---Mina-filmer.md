@@ -105,7 +105,7 @@ public function up()
     {
         $table->increments('id');
         $table->string('title', 30);
-        $table->string('slug', 20);
+        $table->string('slug', 20)->unique();
         $table->text('summary');
         $table->timestamps();
     });
