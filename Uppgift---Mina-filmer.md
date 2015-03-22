@@ -60,7 +60,16 @@ master.blade.php
 </head>
 <body>
 
-    @yield('body')
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <h1>Mina goa filmer</h1>
+            </div>
+        </div>
+        <div class="row">
+            @yield('body')
+        </div>
+    </div>
 
     <!-- Scripts -->
     <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
@@ -74,10 +83,14 @@ index.blade.php
 @extends('master')
 
 @section('body')
-    @foreach($movies as $movie)
-        <h2>{{ $movie->title }}</h2>
+  <div class="col-xs-12">
+      @foreach($movies as $movie)
+        <h2>
+          <a href="{{ action('MoviesController@show', [$movie->slug]) }}"> {{ $movie->title }}</a>
+        </h2>
         <p>{{ $movie->summary }}</p>
-    @endforeach
+      @endforeach   
+  </div>
 @stop
 ```
 
@@ -86,8 +99,11 @@ show.blade.php
 @extends('master')
 
 @section('body')
-    {{ $movie->title }}
-    {{ $movie->summary }}
+  <div class="col-xs-12">
+      <h2>{{ $movie->title }}</h2>
+      <p>{{ $movie->summary }}</p>
+      <a href="{{ action('MoviesController@index') }}">Tillbaka</a>
+  </div>
 @stop
 ```
 
@@ -152,7 +168,7 @@ class MoviesController extends Controller {
     {
         $movie = Movie::where(['slug' => $slug])->first();
 
-        return view('movies.show', ['movie' => $movie']);
+        return view('movies.show', ['movie' => $movie]);
     }
 }
 ```
