@@ -113,7 +113,7 @@ public function up()
 
 public function down()
 {
-    Schema::drop('cars');
+    Schema::drop('movies');
 }
 ```
 
@@ -126,9 +126,26 @@ protected $fillable = [
 ];
 ```
 
-** Steg 7 - Lägg till data med hjälp av tinker **
+**Steg 7 - Lägg till data med hjälp av tinker**
 ```bash
 php artisan tinker
 Psy Shell v0.4.1 (PHP 5.6.6-1+deb.sury.org~utopic+1 — cli) by Justin Hileman
 >>> App\Movies::create(['title' => 'Pulp Fiction', 'slug' => 'pulp-fiction', 'summary' => 'Jules Winnfield and Vincent Vega are two hitmen who are out to retrieve a suitcase stolen from their employer, mob boss Marsellus Wallace.']);
+```
+
+**Steg 8 - Redigera vår kontroller för att hämta datan**
+```php
+public function index()
+{
+    $movies = Movie::all();
+
+    return view('movies.index', compact('movies'));
+}
+
+public function show($slug)
+{
+    $movie = Movie::where(['slug' => $slug])->first();
+
+    return view('movies.show', compact('movie'));
+}
 ```
