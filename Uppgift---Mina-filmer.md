@@ -94,7 +94,7 @@ show.blade.php
 **Steg 6 - Skapa vår modell och vår migration**
 
 ```bash
-php artisan make:model Movies
+php artisan make:model Movie
 ```
 
 Lägg till fälten vi vill ha i vår migration
