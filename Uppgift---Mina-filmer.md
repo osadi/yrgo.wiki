@@ -139,17 +139,20 @@ Psy Shell v0.4.1 (PHP 5.6.6-1+deb.sury.org~utopic+1 — cli) by Justin Hileman
 
 **Steg 8 - Redigera vår kontroller för att hämta datan**
 ```php
-public function index()
-{
-    $movies = Movie::all();
+use App\Car;
+class MoviesController extends Controller {
+    public function index()
+    {
+        $movies = Movie::all();
 
-    return view('movies.index', compact('movies'));
-}
+        return view('movies.index', ['movies' => $movies]);
+    }
 
-public function show($slug)
-{
-    $movie = Movie::where(['slug' => $slug])->first();
+    public function show($slug)
+    {
+        $movie = Movie::where(['slug' => $slug])->first();
 
-    return view('movies.show', compact('movie'));
+        return view('movies.show', ['movie' => $movie']);
+    }
 }
 ```
