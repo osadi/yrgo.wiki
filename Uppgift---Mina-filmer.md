@@ -23,12 +23,12 @@ get('movies/{slug}', 'MoviesController@show');
 **Steg 4 - Skapa metoder för att visa vyerna**
 
 ```php
-public method index()
+public function index()
 {
     return view('movies.index');
 }
 
-public method show($slug)
+public function show($slug)
 {
     return view('movies.show');
 }
