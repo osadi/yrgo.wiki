@@ -1,6 +1,7 @@
-Uppgift.
 
 Skapa en applikation för att hantera filmer. I steg 1 kommer vi att ha en vy som visar en lista med filmer, och en vy som visar en enskild film.
+
+Känner du dig bekväm i detta så byt gärna ut filmer mot något eget och testa att lägga till fler olika fält i databasen och ta ut kreativiteten i dina vyer.
 
 **Steg 1 - Förbered miljön.**
 
