@@ -116,8 +116,12 @@ public function down()
     Schema::drop('movies');
 }
 ```
+Kör vår migration
+```bash
+php artisan migrate
+```
 
-Lägg till fälten som fillable i vår modell:
+Sist lägger vi till fälten som fillable i vår modell:
 ```php
 protected $fillable = [
     'title',
