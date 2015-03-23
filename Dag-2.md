@@ -4,6 +4,7 @@ Vi antar här att vi har en databas igång och att Laravel är konfigurerad att 
 
 
 **Model**
+
 Vi kan enkelt skapa en modell med kommandot:
 ```
 php artisan make:model XXX
@@ -16,6 +17,7 @@ Där XXX är namnet på vår modell i singular. Detta kommer att skapa upp två 
 Den första är vår modell, den andra är en _migration_.
 
 **Migrations**
+
 Vad är en migration? Det är en klass som talar om hur databasschemat ser ut i vår applikation. Den kan skapa, redigera och radera tabeller och kolumner.
 
 Genom att använda oss av migrations så får vi spårning på förändringarna som sker i databasschemat, och det är lätt för andra utvecklare att genomföra exakt samma ändring.
