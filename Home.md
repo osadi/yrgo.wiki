@@ -10,5 +10,8 @@ Vi tittade även på Routing och Views i Laravel.
 [[Läs mer om Dag 1 här.|Dag 1]]
 
 ## Dag 2
+En inblick i hur Modeller och Migrations fungerar. Hur vi arbetar med modeller och hur vi kan visa data från modellerna i våra vyer.
+
+[[Läs mer om Dag 2 här.|Dag 2]]
 
 ## Cheat Sheet
