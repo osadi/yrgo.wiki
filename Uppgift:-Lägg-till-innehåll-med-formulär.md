@@ -23,7 +23,54 @@ och under _alias_:
 
 **Steg 3 - Skapa en ny vy för vår create**
 ```html
+@extends('master')
 
+@section('body')
+    <h1>Lägg till film</h1>
+
+    {!! Form::open(['url' => 'movies']) !!}
+
+        {!! Form::label('title', 'Titel:') !!}
+        {!! Form::text('title') !!}
+
+        {!! Form::label('slug', 'Slug:') !!}
+        {!! Form::text('slug') !!}
+
+        {!! Form::label('summary', 'Summary:') !!}
+        {!! Form::textarea('summary') !!}
+
+        {!! Form::submit('Lägg till film')  !!}
+
+
+    {!! Form::close() !!}
+
+    @if($errors->any())
+        @foreach($errors->all() as $error)
+            <li>{{ $error  }}</li>
+        @endforeach
+    @endif
+@stop
 ```
 
-**Steg4 - skapa nya metoder på vår controller**
+**Steg 4 - skapa nya metoder på vår controller**
+```php
+    public function create()
+    {
+        return view('movies.create');
+    }
+
+    public function store(Request $request)
+    {
+        // Valideras automagiskt.
+
+        $this->validate($request, [
+            'title' => 'required|min:3',
+            'slug'  => 'required',
+        ]);
+
+        Movie::create($request->all());
+
+        return redirect('movies');
+
+    }
+```
