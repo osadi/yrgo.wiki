@@ -14,6 +14,24 @@ För att redigera inställningarna kör vi:
 homestead edit
 ```
 
+***
+
+
+**Note:**
+
+Om vi kör en `homestead provision` så kommer alla våra databaser som är uppsatta i _homestead.yaml_ att tas bort och återskapas. Vi kommer alltså bli av med all data som vi har i dbn.
+
+För att sätta upp en ny db utan _homestead.yaml_ så kan vi använda oss av mysql från homestead:
+```bash
+homestead ssh
+mysql -uhomestead -psecret
+mysql> create database ny_databas
+Query OK, 1 row affected (0.00 sec)
+```
+Vi behöver då inte fylla i någon db in vår yaml.
+
+***
+
 Här vill vi lägga till en ny sektion under `sites` och en eventuell databas under `databases`
 ```yaml
 sites:
@@ -31,6 +49,8 @@ Spara filen. Och för att de ska börja gälla måste vi läsa in konfiguratione
 ```bash
 homestead provision
 ```
+
+
 
 När detta är gjort så lägger vi till adressen i vår _hosts_-fil. Se instruktioner här för hur man gör det: [[Redigera hosts|Installation#hosts-filen]]
 
