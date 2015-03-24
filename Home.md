@@ -15,3 +15,17 @@ En inblick i hur Modeller och Migrations fungerar. Hur vi arbetar med modeller o
 [[Läs mer om Dag 2 här.|Dag 2]]
 
 ## Cheat Sheet
+För att koppla upp till databasen använd ett gui eller mysql från homestead.
+
+* sequelPro (mac) [http://www.sequelpro.com/download](http://www.sequelpro.com/download)
+* mysql workbench (windows) [http://dev.mysql.com/downloads/workbench/](http://dev.mysql.com/downloads/workbench/)
+
+1. Host: 127.0.0.1
+2. Username: homestead
+3. Password: secret
+4. Port: 33060 (Standard för mysql men med en extra nolla)
+
+
+## Felsökning
+Om man får fel i Windows med `connection timeout` testa att gå ner i version på VirtualBox:
+[VirtualBox 4.3.6](http://download.virtualbox.org/virtualbox/4.3.6/VirtualBox-4.3.6-91406-Win.exe)
