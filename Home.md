@@ -29,3 +29,4 @@ För att koppla upp till databasen använd ett gui eller mysql från homestead.
 ## Felsökning
 Om man får fel i Windows med `connection timeout` testa att gå ner i version på VirtualBox:
 [VirtualBox 4.3.6](http://download.virtualbox.org/virtualbox/4.3.6/VirtualBox-4.3.6-91406-Win.exe)
+Hat tip till @egherqvist
