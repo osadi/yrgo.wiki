@@ -153,6 +153,66 @@ php artisan tinker
 Psy Shell v0.4.1 (PHP 5.6.6-1+deb.sury.org~utopic+1 — cli) by Justin Hileman
 >>> App\Movie::create(['title' => 'Pulp Fiction', 'slug' => 'pulp-fiction', 'summary' => 'Jules Winnfield and Vincent Vega are two hitmen who are out to retrieve a suitcase stolen from their employer, mob boss Marsellus Wallace.']);
 ```
+**Steg 7a - (Optional) Lägg till data med hjälp av en databas seeder**
+
+Först behöver vi skapa en ny Seeder class. Det gör vi i mappen _database/seeds_ och vi kallar den för `MoviesTableSeeder.php`
+
+I den så skriver vi:
+```php
+<?php
+
+use Illuminate\Database\Seeder;
+
+class MoviesTableSeeder extends Seeder {
+
+    public function run()
+    {
+        // Kommentera denna för att inte radera all data i tabellen
+        DB::table('movies')->delete();
+
+        $movies = array(
+            [
+                'id' => 1,
+                'title' => 'Pulp Fiction',
+                'slug' => 'pulp-fiction',
+                'summary' => "The lives of two mob hit men, a boxer, a gangster's wife, and a pair of diner bandits intertwine in four tales of violence and redemption.",
+            	'created_at' => new DateTime,
+            	'updated_at' => new DateTime,
+            ],
+            [
+            	'id' => 2,
+            	'title' => '2001: A Space Odyssey',
+            	'slug' => '2001-a-space-odyssey',
+            	'summary' => "Humanity finds a mysterious, obviously artificial, object buried beneath the Lunar surface and, with the intelligent computer H.A.L. 9000, sets off on a quest.",
+            	'created_at' => new DateTime,
+            	'updated_at' => new DateTime
+            ],
+        );
+
+        DB::table('movies')->insert($movies);
+    }
+}
+```
+
+Sen talar vi om för vår seeder att vi ska köra just denna klassen. Filen ligger under _database\seeds_ och heter _DatabaseSeeder.php_.
+```php
+    public function run()
+    {
+        Model::unguard();
+
+        $this->call('MoviesTableSeeder');
+        $this->command->info('Movies table seeded!');
+    }
+```
+
+Sen får vi tala om för composer, som autoladdar våra klasser, att det finns en ny klass:
+```
+composer dump-autoload
+```
+Sen så kör vi vår seed:
+```
+php artisan db:seed
+```
 
 **Steg 8 - Redigera vår kontroller för att hämta datan**
 ```php
