@@ -5,3 +5,5 @@
 * [[Installation]]
 * [[Starta ett nytt projekt]]
 * [[Uppgift: Mina filmer]]
+* [[Uppgift: Lägg till och redigera innehåll med hjälp av formulär]]
+* [[Uppgift: Lägg till relationer till genres]]
