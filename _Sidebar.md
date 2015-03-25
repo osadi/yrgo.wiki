@@ -1,3 +1,4 @@
+* [Home](https://github.com/osadi/yrgo/wiki)
 * [[Dag 1]]
 * [[Dag 2]]
 * [[Dag 4]]
