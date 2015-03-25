@@ -5,4 +5,3 @@
 * [[Installation]]
 * [[Starta ett nytt projekt]]
 * [[Uppgift: Mina filmer]]
-* [[Uppgift: Lägg till innehåll med formulär]]
