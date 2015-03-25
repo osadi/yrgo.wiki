@@ -207,7 +207,7 @@ public function messages()
 }
 ```
 
-Sen tar vi bort `$this->validate(...)` ur vår metod `store()` och ändrar **Request** till **MovieRequest** i parametern till vår `store()`-metod:
+Sen tar vi bort `$this->validate(...)` ur vår `store()`-metod och ändrar **Request** till **MovieRequest** i parametern till vår `store()`-metod:
 ```php
 public function store(MovieRequest $request)
 {
@@ -221,7 +221,64 @@ Glöm inte att lägga till `use` i toppen på vår Controller:
 use App\Http\Requests\MovieRequest;
 ```
 
-Sen använder vi oss av samma validering i vår `update()`-metod, så vi ändrar **Request** till **MovieRequest** även där, och då får vi samma validering på den.
+Sen använder vi oss av samma validering i vår `update()`-metod, så vi ändrar **Request** till **MovieRequest** även där. Nu valideras de med hjälp av samma klass.
+
+Dags att få formuläret DRY.
+
+Skapa en ny template i errors: _form_error.blade.php_
+```html
+    @if($errors->any())
+        <div class="alert alert-danger">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </div>
+    @endif
+```
+Skapa en ny template i movies: _form.blade.php
+```html
+<div class="form-group {{ $errors->has('title') ? 'has-error' : '' }}">
+    {!! Form::label('title', 'Titel:') !!}
+    {!! Form::text('title', null, ['class' => 'form-control']) !!}
+</div>
+
+<div class="form-group {{ $errors->has('slug') ? 'has-error' : '' }}">
+    {!! Form::label('slug', 'Slug:') !!}
+    {!! Form::text('slug', null, ['class' => 'form-control']) !!}
+</div>
+
+<div class="form-group">
+    {!! Form::label('summary', 'Summary:') !!}
+    {!! Form::textarea('summary', null, ['class' => 'form-control']) !!}
+</div>
+
+<div class="form-group">
+    {!! Form::submit($submitButtonText, ['class' => 'btn btn-primary form-control'])  !!}
+</div>
+
+@include('errors.form_error')
+```
+Sen kan vi inkludera vår nya formulär-template i både create och edit:
+```html
+@extends('master')
+
+@section('body')
+    <h2>Lägg till film</h2>
+    {!! Form::open(['url' => 'movies']) !!}
+        @include('movies._form', ['submitButtonText' => 'Spara ny film'])
+    {!! Form::close() !!}
+@stop
+```
+```html
+@extends('master')
+
+@section('body')
+    <h2>Redigera film: {{ $movie->title }}</h2>
+    {!! Form::model($movie, ['method' => 'PATCH', 'action' => ['MoviesController@update', $movie->slug]]) !!}
+        @include('movies._form', ['submitButtonText' => 'Uppdatera film'])
+    {!! Form::close() !!}
+@stop
+```
 
 ## Radera
 
