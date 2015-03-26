@@ -143,7 +143,7 @@ Vi skapar sen upp vår nya vy för att visa datan vi vill redigera. Vi kallar de
 Och så lägger vi till en länk direkt under vår summary i _index.blade.php_
 ```html
 <p>{{ $movie->summary }}</p>
-<a href={{ action('MoviesController@edit', $movie->slug) }} class="btn btn-success">Redigera</a>
+<a href="{{ action('MoviesController@edit', $movie->slug) }}" class="btn btn-success">Redigera</a>
 ```
 
 Sist är det dags att lägga till metoderna på vår Controller. Vi behöver en för att visa formuläret för att redigera data, och en som är ansvarig för att spara förändringarna:
