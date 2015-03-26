@@ -9,6 +9,7 @@ Passa på att flytta ('/') till ('movies').
 get('movies/create', 'MoviesController@create');
 post('movies', 'MoviesController@store');
 ```
+Se till så att `movies/create` hamnar ovanför `movies/{slug}`
 
 **Steg 2 - Lägg till paket för hjälp med formulärhantering**
 ```bash
