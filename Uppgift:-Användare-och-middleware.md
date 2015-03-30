@@ -68,8 +68,11 @@ Det sista vi behöver göra för att det ska fungera är att lägga till i vår 
  */
 public function store(MovieRequest $request)
 {
-    $movie = new Movie($request->all());
+    $movie    = new Movie($request->all());
+    $genreIds = $request->input('genre_list');
+
     Auth::user()->movies()->save($movie);
+    $movie->genres()->attach($genreIds);
 
     return redirect('movies');
 }
