@@ -30,3 +30,29 @@ För att koppla upp till databasen använd ett gui eller mysql från homestead.
 Om man får fel i Windows med `connection timeout` testa att gå ner i version på VirtualBox:
 [VirtualBox 4.3.6](http://download.virtualbox.org/virtualbox/4.3.6/VirtualBox-4.3.6-91406-Win.exe)
 Hat tip till [@eghernqvist](https://github.com/eghernqvist)
+
+#### Om det är långsamt
+Så kan vi lägga till nfsd som filsystem istället.
+
+Installera pluginet till vagrant:
+```bash
+vagrant plugin install vagrant-winnfsd
+```
+Redigera filen homestead.rb i:
+```
+C:\Users\username\AppData\Roaming\Composer\vendor\laravel\homestead\scripts\homestead.rb
+```
+Man kommer till _Roaming_ genom att skriva %appdata% i sin Utforskare
+
+Ändra under `settings["folders"].each do |folder|` så att det ser ut som:
+```ruby
+    # Register All Of The Configured Shared Folders
+    settings["folders"].each do |folder|
+      config.vm.synced_folder folder["map"], folder["to"], 
+      id: folder["map"],
+      :nfs => true,
+      :mount_options => ['nolock,vers=3,udp,noatime']
+    end
+```
+
+starta om homestead med halt/up och godkänn eventuella frågor om skrivrättigheter till filsystemet.
